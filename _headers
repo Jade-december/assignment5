@@ -1,0 +1,20 @@
+# 静态托管响应头（Netlify / Cloudflare Pages 通用）
+/index.html
+  Cache-Control: no-cache, must-revalidate
+  X-Content-Type-Options: nosniff
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/works/*.mp4
+  Cache-Control: public, max-age=3600
+  Accept-Ranges: bytes
