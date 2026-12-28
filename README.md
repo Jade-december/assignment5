@@ -2,7 +2,7 @@
 
 陈玉瑶的个人网站（期末个人网站作业）：推门入园，沿回廊入挂轴廊、宫灯阵、月池三室，浏览简历与九件作品。
 
-线上地址：https://jade-december.github.io/portfolio/
+线上地址：https://jade-december.github.io/assignment5/
 
 ## 本地预览
 
