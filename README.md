@@ -1,28 +1,55 @@
-# 游园惊梦 · 个人简历与作品集
+# 游园惊梦 · 园林里的个人简历与作品集
 
-陈玉瑶的个人网站（期末个人网站作业）：推门入园，沿回廊入挂轴廊、宫灯阵、月池三室，浏览简历与九件作品。
+陈玉瑶的新媒体交互设计课程个人网站：一座可以走进去的三维园林。推门入园，沿回廊走进挂轴廊、宫灯阵、月池三间屋子，在长卷、灯笼与月色里读简历、看作品、寄一封信；园中还有一本随身书册《园中游记》，收录完整简历与九件作品。
 
-线上地址：https://jade-december.github.io/assignment5/
+- [GitHub Pages](https://jade-december.github.io/assignment5/)
+- [个人简历 PDF](陈玉瑶-个人简历.pdf) · [一页浏览简历与九件作品](简历与作品.html) · [课程作品：夜莺与玫瑰](https://jade-december.github.io/Assignment1/) · [个人博客：Jadeite](https://jade-december.github.io/assignment2/songs/)
+- [任务书](Brief.md) · [产品需求文档](PRD.md) · [项目计划](Plan.md) · [设计规范](Design.md) · [技能说明](Skills.md) · [Agent 行为准则](Agent.md) · [交接说明](Handoff.md)
 
-## 本地预览
+网站基于 Three.js r152 与原生 HTML / CSS / JavaScript，无构建步骤、无后端；AI 工具（Codex / WorkBuddy）用于场景脚本、性能排查、验证与文档整理，人负责需求、审核与确认。
+
+## 启动
+
+把整个 `assignment5` 目录保存到本地，双击 `index.html` 即可打开（推荐 Chrome / Edge，并开启图形加速）。也可以启动本地静态服务器：
 
 ```
 python serve.py . 8788
 ```
 
-然后打开 http://127.0.0.1:8788/index.html （推荐 Chrome / Edge）。也可以直接双击 `index.html` 打开。
+然后访问 http://127.0.0.1:8788/index.html 。所有模型数据、贴图与脚本都在项目目录中，不依赖外部 CDN，也无需安装依赖。
+
+首次打开会先看到月相加载页：此时在后台预建挂轴廊、宫灯阵、月池三间屋子（着色器首次编译），通常需要 20—30 秒；预建完成后进入园林，之后每次推门进房都很快。加载页可按空格 / 回车跳过，未就绪的房间会在进门前自动等待或重建。
+
+## 操作
+
+- **入园**：点击朱门，或按 `W` / `↑`，或点「推门入园」。入场后沿回廊向前走。
+- **回廊**：`W A S D` 或方向键移步，鼠标长按并拖动环视，`R` 回正视角，`Esc` 返回上一步；手机端上滑前进。靠近岔路的门时按 `E` 或点击门扇进入房间。
+- **挂轴廊（长卷记人）**：拖动环视、方向键或滚轮移动，靠近卷轴可展开阅读；`Esc` 回廊。一张长卷对应一段经历，可以逐段看过去。
+- **宫灯阵（宫灯藏作）**：点灯或靠近按 `E` 打开作品弹层；`←` / `→` 翻盏，`Esc` 收起。屏幕下方有 01—04 的宫灯快捷键，可直达对应作品。
+- **月池（水月寄信）**：点水面上的船、月亮或倒影，逐步走到信笺；「月池有信」里可以复制邮箱、写信给园主。右下角可开关水声。
+- **园中游记**：入园后入口左侧木案上有书，点击或靠近按 `E` 拾取。之后点左下书册或按 `B` 展阅 / 收存，`←` `→` 或滚轮翻页；`H` 从任意房间回到回廊。卷首可进入「完整简历 · 九件作品」，查看全部作品并下载单页简历。
+- **全园周目**：右下角「壹 / 贰 / 自转」或 `Shift + 1` / `Shift + 2` / `Shift + 0` 切换周目；三间屋子在不同周目下景致不同，正式推门进入才会留下「游园印」。
+- **右上角「场景」**：随时展开五幕导航（入园 / 回廊 / 挂轴廊 / 灯阵 / 月池），直接跳转。右上角还有全园月相与「声 · 关」环境音开关（风过檐角、水声、远处铃，均为实时合成，不含音频文件）。
 
 ## 目录
 
-- `index.html`：游园主入口（三室以 srcdoc iframe 载入，首屏加载页预建）。
-- `js/main.js`：回廊、入园动画、房间切换与缓存；`world.js` / `lanterns.js` 场景与宫灯。
-- `js/scrollhall.js`、`js/theatre.js`、`js/pond7.js`：挂轴廊、宫灯阵、月池三室。
-- `js/journal.js`、`js/catalog.js`：《园中游记》随身书册与九件作品目录。
-- `assets/`：贴图与网格数据（`textures/`、`meshes/`）。
-- `works/`：作品详情页、截图与视频。
-- `简历与作品.html`：不进游园、直接看简历与作品列表的快捷页。
-- `Jadeite.html`：单文件整站备份。
+```
+assignment5/
+├── index.html          主入口：加载页、回廊场景、三室 srcdoc 模板与 UI
+├── js/                 场景与交互脚本（main / world / lanterns / 三室 / 书册 / 音频）
+├── css/                园林界面、作品卡片与书册样式
+├── assets/             textures 贴图（webp）与 meshes 顶点数据（bin）
+├── vendor/             three.min.js（r152）
+├── works/              作品详情页、截图与视频
+├── samples/            书册纸纹样例
+├── Jadeite.html        旧版博客单文件备份（入口已改为线上博客）
+├── 简历与作品.html      不进游园、直接看简历与作品列表的快捷页
+├── 陈玉瑶-个人简历.pdf   单页简历
+├── serve.py            本地静态预览服务器
+├── Brief.md / PRD.md / Plan.md / Design.md / Skills.md / Agent.md / Handoff.md
+└── README.md
+```
 
 ## 部署
 
-GitHub Pages，`main` 分支根目录，`.nojekyll` 关闭 Jekyll 处理。
+GitHub Pages，`main` 分支根目录，`.nojekyll` 关闭 Jekyll 处理；仓库：https://github.com/Jade-december/assignment5 。修改后提交并推送，约 1—2 分钟线上自动更新（页面引用带 `?v=` 版本号，改脚本或样式后请同步递增版本号）。
